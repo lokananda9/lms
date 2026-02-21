@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini LMS</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <h1>Mini LMS</h1>
+    <div class="nav-links">
+      {% if user.is_authenticated %}
+        {% if user.role == 'student' %}
+          <a href="/student/">Dashboard</a>
+        {% else %}
+          <a href="/management/">Dashboard</a>
+          <a href="/admin/">Admin</a>
+        {% endif %}
+        <a href="/logout/">Logout</a>
+      {% else %}
+        <a href="/">Login</a>
+        <a href="/register/">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>

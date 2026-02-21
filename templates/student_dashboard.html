@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>My Courses</h2>
+
+{% if courses %}
+  <ul>
+    {% for course in courses %}
+      <li style="margin-bottom:15px">
+        <strong>{{ course.title }}</strong><br>
+        {{ course.description }}<br>
+        <a href="/course/{{ course.id }}/assignments/">View Assignments</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>You are not enrolled in any courses yet.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Assignments</h2>
+
+{% for a in assignments %}
+  <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h4>{{ a.title }}</h4>
+    <p>{{ a.description }}</p>
+    <p>Due: {{ a.due_date }}</p>
+    <form method="post" action="/assignment/{{ a.id }}/submit/">
+      {% csrf_token %}
+      <textarea name="answer" placeholder="Your answer here" required></textarea><br>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+{% endfor %}
+
+{% endblock %}

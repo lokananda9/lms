@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Instructor / Admin Dashboard</h2>
+
+<div class="dashboard-grid">
+  <div class="box">
+    <h3><a href="/admin/core/course/add/">Create Course</a></h3>
+    <p>Add and manage courses</p>
+  </div>
+
+  <div class="box">
+    <h3><a href="/admin/core/assignment/add/">Create Assignment</a></h3>
+    <p>Assign tasks to students</p>
+  </div>
+
+  <div class="box">
+    <h3><a href="/admin/core/submission/">View Submissions</a></h3>
+    <p>Check student work</p>
+  </div>
+</div>
+
+{% endblock %}
